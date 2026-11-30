@@ -197,7 +197,7 @@ export default function ContactForm({
               <div className="min-w-0">
                 <p className="font-serif text-[26px] leading-tight">{programme.title}</p>
                 <p className="label mt-1.5 text-[10px] text-muted">
-                  {programme.duration} · {programme.price ?? (programme.comingSoon ? "Coming soon" : "Price on request")}
+                  {programme.duration} · {programme.comingSoon ? "Coming soon" : "Price on request"}
                 </p>
               </div>
               <Link href={`/courses/${programme.slug}`} className="label shrink-0 text-lime hover:underline">

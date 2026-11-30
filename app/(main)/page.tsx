@@ -227,7 +227,7 @@ export default function Home() {
                     <span className="mt-1.5 block text-[15px] text-muted">{c.tagline}</span>
                   </span>
                   <span className="text-[15px] text-muted">{c.duration}</span>
-                  <span className={`text-[17px] font-semibold ${c.price ? "" : "text-muted"}`}>{c.price ?? "On request"}</span>
+                  <span className="text-[17px] font-semibold text-muted">{c.comingSoon ? "Coming soon" : "Price on request"}</span>
                   <span className="arrow-dot !h-11 !w-11">
                     <ArrowRight className="h-4 w-4" />
                   </span>
@@ -255,8 +255,7 @@ export default function Home() {
             </div>
             <div className="flex min-w-0 flex-[0_1_360px] flex-col gap-5">
               <div className="flex items-baseline gap-3.5">
-                <span className="font-serif text-[88px] leading-[0.9]">{pro.price}</span>
-                <span className="text-xl text-on-lime/65 line-through">{pro.wasPrice}</span>
+                <span className="font-serif text-[clamp(36px,4vw,56px)] leading-[0.95]">Price on request</span>
               </div>
               <ul className="border-t border-on-lime/25 text-[15px]">
                 {["6 in-depth trading modules", "12 weeks of 1-to-1 mentoring", "Funded account eligibility"].map((h) => (

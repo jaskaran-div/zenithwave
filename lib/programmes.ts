@@ -2,8 +2,8 @@
 // Programme catalogue.
 // • "ZenithWave" entries: from the indexed zenithwavecapital.com pages.
 // • All other entries: from derivion.in/programs and isftglobal.com (Nov 2026).
-// Where a source page did not publish a value (e.g. fees), the field is omitted
-// and the UI shows "Price on request".
+// Course fees are not published; the UI shows "Price on request" for every
+// programme (or "Coming soon" where flagged).
 // ─────────────────────────────────────────────────────────────────────────────
 
 export type Category = "ZenithWave" | "ISFT Series" | "ISFT Excellence" | "ISFT Awards" | "Literacy";
@@ -25,8 +25,6 @@ export type Programme = {
   audience: string;
   duration: string;
   format: string;
-  price?: string;
-  wasPrice?: string;
   credits?: string;
   certification?: string;
   starts?: string;
@@ -79,8 +77,6 @@ export const programmes: Programme[] = [
     audience: "Developing traders aiming for a professional standard",
     duration: "12 weeks of mentoring",
     format: "Live webinars, 1-to-1 mentoring, simulation trading rooms",
-    price: "£2,999",
-    wasPrice: "£3,500",
     certification: "CISI Level 4 preparation",
     overview: [
       "The Professional Programme is ZenithWave’s most complete route from learning to trading. It combines a six-module trading curriculum with full CISI Level 4 preparation and personal mentoring.",
@@ -111,7 +107,6 @@ export const programmes: Programme[] = [
     audience: "Beginners — no prior experience required",
     duration: "6 weeks",
     format: "Online with live sessions",
-    price: "£1,800–£2,000",
     certification: "CISI Level 3",
     overview: [
       "An entry-level programme that builds a solid foundation in global investing and leads to a recognised CISI Level 3 credential.",
@@ -130,7 +125,6 @@ export const programmes: Programme[] = [
     audience: "Learners progressing beyond Level 3",
     duration: "27 hours of learning",
     format: "4 hours of video · 4 free e-books",
-    price: "from £2,200",
     certification: "CISI-aligned",
     overview: ["A CISI-aligned programme focused on investment strategy and the practical management of portfolios."],
     outcomes: ["Build and manage diversified portfolios", "Apply institutional investment strategy", "Evaluate and optimise portfolio performance"],

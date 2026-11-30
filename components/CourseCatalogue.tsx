@@ -99,9 +99,8 @@ export default function CourseCatalogue() {
                 </dl>
               </div>
               <div className="flex items-center justify-between gap-3 border-t border-line px-6 py-[18px]">
-                <span className={`text-xl font-semibold ${p.price ? "" : "text-muted"}`}>
-                  {p.price ?? (p.comingSoon ? "Register interest" : "Price on request")}
-                  {p.wasPrice && <span className="ml-2 text-sm font-normal text-muted line-through">{p.wasPrice}</span>}
+                <span className="text-xl font-semibold text-muted">
+                  {p.comingSoon ? "Register interest" : "Price on request"}
                 </span>
                 <span className="arrow-dot !h-11 !w-11">
                   <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">

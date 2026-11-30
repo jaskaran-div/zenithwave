@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import Accordion from "@/components/Accordion";
 import ModuleList from "@/components/ModuleList";
 import { WaveHero } from "@/components/Hero";
@@ -44,7 +45,34 @@ function Bullets({ items }: { items: string[] }) {
   );
 }
 
-export default async function ProgrammePage({ params }: PageProps<"/courses/[slug]">) {
+// The slug is URL data, so it's read inside <Suspense>: the route's shared shell
+// (the fallback hero) shows instantly on navigation and the programme streams in.
+export default function ProgrammePage({ params }: PageProps<"/courses/[slug]">) {
+  return (
+    <Suspense fallback={<ProgrammeFallback />}>
+      <ProgrammeContent params={params} />
+    </Suspense>
+  );
+}
+
+function ProgrammeFallback() {
+  return (
+    <WaveHero
+      short
+      kicker={
+        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2">
+          <Link href="/courses" className="hover:text-bone">
+            Courses
+          </Link>
+        </nav>
+      }
+      title={<span aria-busy="true" className="inline-block h-[0.9em] w-[min(12ch,80vw)] animate-pulse rounded-lg bg-bone/10" />}
+      titleClassName="text-[clamp(2.8rem,6.2vw,6rem)] !leading-[0.95] max-w-[18ch]"
+    />
+  );
+}
+
+async function ProgrammeContent({ params }: Pick<PageProps<"/courses/[slug]">, "params">) {
   const { slug } = await params;
   const p = getProgramme(slug);
   if (!p) notFound();
@@ -99,8 +127,7 @@ export default async function ProgrammePage({ params }: PageProps<"/courses/[slu
               <div className="border-b border-line px-6 py-6">
                 <p className="label text-[11px] text-muted">Programme fee</p>
                 <p className="mt-2 flex items-baseline gap-3">
-                  <span className="font-serif text-[48px] leading-none">{p.price ?? (p.comingSoon ? "TBA" : "On request")}</span>
-                  {p.wasPrice && <span className="text-lg text-muted line-through">{p.wasPrice}</span>}
+                  <span className="font-serif text-[40px] leading-none">{p.comingSoon ? "TBA" : "Price on request"}</span>
                 </p>
               </div>
               <dl>
@@ -199,7 +226,7 @@ export default async function ProgrammePage({ params }: PageProps<"/courses/[slu
                     <h3 className="font-serif text-[28px] leading-[1.05]">{r.title}</h3>
                     <p className="flex-1 text-[15px] leading-relaxed text-muted">{r.summary}</p>
                     <span className="flex items-center justify-between font-semibold">
-                      {r.price ?? "View programme"}
+                      {r.comingSoon ? "Coming soon" : "Price on request"}
                       <span className="arrow-dot">
                         <ArrowRight />
                       </span>

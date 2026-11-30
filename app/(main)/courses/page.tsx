@@ -63,8 +63,7 @@ export default function CoursesPage() {
               </h2>
               <p className="mt-6 max-w-[520px] text-lg leading-[1.55] text-on-lime/85">{pro.summary}</p>
               <div className="mt-8 flex items-baseline gap-3.5">
-                <span className="font-serif text-[88px] leading-[0.9]">{pro.price}</span>
-                <span className="text-xl text-on-lime/65 line-through">{pro.wasPrice}</span>
+                <span className="font-serif text-[clamp(36px,4vw,56px)] leading-[0.95]">Price on request</span>
               </div>
               <div className="mt-7 flex flex-wrap gap-3">
                 <Link href={programmeHref(pro.slug)} className="btn-ink">
