@@ -6,7 +6,14 @@ import Reveal from "@/components/Reveal";
 import { ArrowRight, ArrowUpRight, Kicker, SectionHead, Ticker } from "@/components/ui";
 import { fromPrice, fundingModels, maxBalance, programmeHref, usd } from "@/lib/plans";
 import { getProgramme, programmes } from "@/lib/programmes";
-import { fundedFaqs, siteUrls } from "@/lib/site";
+import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
+import { courseListJsonLd, faqJsonLd, servicesJsonLd, webPageJsonLd } from "@/lib/agent";
+import { homeFaqs, site, siteUrls } from "@/lib/site";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 /** Subdomain sites open in a new tab. */
 const newTab = { target: "_blank", rel: "noopener noreferrer" } as const;
@@ -44,20 +51,18 @@ const steps = [
   { title: "Scale", body: "Size up to $500,000, with payouts every 30 days — or faster with Rapid Payout." },
 ];
 
-const homeFaqs = [
-  fundedFaqs[0],
-  fundedFaqs[1],
-  fundedFaqs[2],
-  {
-    q: "Do I need experience to start a course?",
-    a: "No. Level 3 courses are entry level and assume no prior experience. Level 4 programmes take you to a professional standard.",
-  },
-  fundedFaqs[4],
-];
 
 export default function Home() {
   return (
     <PageTransition>
+      <JsonLd
+        data={[
+          webPageJsonLd(site.url, `${site.name} | Learn the craft. Trade the capital.`, site.description),
+          faqJsonLd(homeFaqs),
+          courseListJsonLd(catalogue),
+          ...servicesJsonLd(),
+        ]}
+      />
       {/* ═══ HERO ═══ */}
       <WaveHero
         title={

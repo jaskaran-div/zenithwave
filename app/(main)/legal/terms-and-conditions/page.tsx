@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Terms and Conditions" };
+export const metadata: Metadata = { title: "Terms and Conditions", alternates: { canonical: "/legal/terms-and-conditions" } };
 
 export default function TermsPage() {
   return (

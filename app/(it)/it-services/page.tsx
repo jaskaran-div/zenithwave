@@ -3,12 +3,15 @@ import PageTransition from "@/components/PageTransition";
 import Reveal from "@/components/Reveal";
 import ServiceTabs from "@/components/ServiceTabs";
 import { PageIntro, SectionHead } from "@/components/ui";
-import { mainHref } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
+import { servicesJsonLd } from "@/lib/agent";
+import { mainHref, siteUrls } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "IT Services",
   description:
     "Technology that delivers — data engineering & analytics, cloud & DevOps, web & mobile development, QA, UX and AI from ZenithWave Capital.",
+  alternates: { canonical: siteUrls.it },
 };
 
 const process = [
@@ -21,6 +24,7 @@ const process = [
 export default function ITServicesPage() {
   return (
     <PageTransition>
+      <JsonLd data={servicesJsonLd()[1]} />
       <PageIntro
         kicker="/ ZenithWave Capital — IT services"
         meta="Data · Cloud · Web · QA · UX · AI"

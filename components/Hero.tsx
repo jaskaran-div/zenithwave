@@ -31,8 +31,8 @@ function maskWords(node: ReactNode, counter: { i: number }): ReactNode {
   });
 }
 
-export function MaskTitle({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <h1 className={`hero-display ${className}`}>{maskWords(children, { i: 0 })}</h1>;
+export function MaskTitle({ children, className = "", as: Tag = "h1" }: { children: ReactNode; className?: string; as?: "h1" | "div" }) {
+  return <Tag className={`hero-display ${className}`}>{maskWords(children, { i: 0 })}</Tag>;
 }
 
 /** Small label line above the headline, with an optional brass tag. */
@@ -54,6 +54,7 @@ export function WaveHero({
   children,
   short = false,
   titleClassName = "text-[clamp(3.6rem,10.4vw,9.75rem)]",
+  titleAs = "h1",
 }: {
   kicker?: ReactNode;
   meta?: ReactNode;
@@ -63,12 +64,16 @@ export function WaveHero({
   /** Slightly shorter hero (inner pages). */
   short?: boolean;
   titleClassName?: string;
+  /** "div" for placeholders (e.g. a Suspense fallback), so a page never has two <h1>s. */
+  titleAs?: "h1" | "div";
 }) {
   return (
     <section className={`relative grid grid-rows-[auto_1fr] overflow-hidden ${short ? "min-h-[80svh]" : "min-h-[92svh] sm:min-h-[calc(100svh-76px)]"}`}>
       <div className="wrap pointer-events-none relative z-[2] pt-[clamp(36px,8vh,96px)] [&_a]:pointer-events-auto [&_button]:pointer-events-auto">
         <Crumb kicker={kicker} meta={meta} />
-        <MaskTitle className={titleClassName}>{title}</MaskTitle>
+        <MaskTitle as={titleAs} className={titleClassName}>
+          {title}
+        </MaskTitle>
         {children && (
           <div className="hero-fade relative z-[3] mt-7 max-w-[46ch] sm:mr-[6%] sm:ml-auto">{children}</div>
         )}

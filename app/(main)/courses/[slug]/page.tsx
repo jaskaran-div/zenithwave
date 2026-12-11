@@ -8,6 +8,8 @@ import { WaveHero } from "@/components/Hero";
 import PageTransition from "@/components/PageTransition";
 import Reveal from "@/components/Reveal";
 import { ArrowRight } from "@/components/ui";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd, courseJsonLd } from "@/lib/agent";
 import { programmeHref } from "@/lib/plans";
 import { categories, getProgramme, programmes } from "@/lib/programmes";
 
@@ -19,7 +21,7 @@ export async function generateMetadata({ params }: PageProps<"/courses/[slug]">)
   const { slug } = await params;
   const p = getProgramme(slug);
   if (!p) return { title: "Programme not found" };
-  return { title: p.title, description: p.summary };
+  return { title: p.title, description: p.summary, alternates: { canonical: `/courses/${p.slug}` } };
 }
 
 function Block({ kicker, title, children }: { kicker: string; title: string; children: React.ReactNode }) {
@@ -66,6 +68,7 @@ function ProgrammeFallback() {
           </Link>
         </nav>
       }
+      titleAs="div"
       title={<span aria-busy="true" className="inline-block h-[0.9em] w-[min(12ch,80vw)] animate-pulse rounded-lg bg-bone/10" />}
       titleClassName="text-[clamp(2.8rem,6.2vw,6rem)] !leading-[0.95] max-w-[18ch]"
     />
@@ -92,6 +95,16 @@ async function ProgrammeContent({ params }: Pick<PageProps<"/courses/[slug]">, "
 
   return (
     <PageTransition>
+      <JsonLd
+        data={[
+          courseJsonLd(p),
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Courses", path: "/courses" },
+            { name: p.title, path: `/courses/${p.slug}` },
+          ]),
+        ]}
+      />
       {/* Hero */}
       <WaveHero
         short

@@ -8,11 +8,14 @@ import { SectionHead } from "@/components/ui";
 import { programmeHref } from "@/lib/plans";
 import { getProgramme, programmes } from "@/lib/programmes";
 import { site } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
+import { courseListJsonLd } from "@/lib/agent";
 
 export const metadata: Metadata = {
   title: "Courses & Programmes",
   description:
     "CISI-aligned courses, OCN London quality-assured ISFT Series certificates, the ACFT, London immersion and trading residency, ISFT Awards and financial literacy programmes.",
+  alternates: { canonical: "/courses" },
 };
 
 const formats = [
@@ -26,6 +29,7 @@ export default function CoursesPage() {
   const pro = getProgramme("professional-programme")!;
   return (
     <PageTransition>
+      <JsonLd data={courseListJsonLd(programmes)} />
       <PageHero
         kicker="Education"
         meta={`${programmes.length} programmes · ages 9 to professional`}

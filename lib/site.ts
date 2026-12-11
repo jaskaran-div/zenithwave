@@ -98,6 +98,18 @@ export const fundedFaqs = [
   },
 ];
 
+/** Home page FAQ (also used in its JSON-LD and Markdown). */
+export const homeFaqs = [
+  fundedFaqs[0],
+  fundedFaqs[1],
+  fundedFaqs[2],
+  {
+    q: "Do I need experience to start a course?",
+    a: "No. Level 3 courses are entry level and assume no prior experience. Level 4 programmes take you to a professional standard.",
+  },
+  fundedFaqs[4],
+];
+
 // ── IT services ──────────────────────────────────────────────────────────────
 export const itServices = [
   {

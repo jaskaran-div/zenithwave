@@ -6,11 +6,14 @@ import Reveal from "@/components/Reveal";
 import { WaveHero } from "@/components/Hero";
 import { Kicker, SectionHead } from "@/components/ui";
 import { balancesFor, fromPrice, fundingModels, maxBalance, platformLabels, shortBalance, usd } from "@/lib/plans";
-import { fundedFaqs } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
+import { faqJsonLd, servicesJsonLd } from "@/lib/agent";
+import { fundedFaqs, siteUrls } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Funded Accounts",
   description: `Six funding models — One, Two and Three Step, crypto assessments and Instant Funding. Accounts from $5,000 to ${usd(maxBalance)}, challenges from ${usd(fromPrice)}, profit splits up to 90%.`,
+  alternates: { canonical: siteUrls.funded },
 };
 
 const steps = [
@@ -24,6 +27,7 @@ const steps = [
 export default function FundedAccountsPage() {
   return (
     <PageTransition>
+      <JsonLd data={[servicesJsonLd()[0], faqJsonLd(fundedFaqs)]} />
       <WaveHero
         short
         kicker="ZenithWave Capital — Funded accounts"

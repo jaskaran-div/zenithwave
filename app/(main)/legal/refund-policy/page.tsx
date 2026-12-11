@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Refund Policy" };
+export const metadata: Metadata = { title: "Refund Policy", alternates: { canonical: "/legal/refund-policy" } };
 
 // NOTE: The original page contained the placeholders "[Company Email]" and "[X] days".
 // They have been filled with the support email and 14 days (matching clause 2) — please confirm.

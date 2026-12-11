@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: "About Us",
   description:
     "ZenithWave Capital makes professional-grade trading education and opportunity accessible. Meet the team behind the UK-registered firm in Croydon.",
+  alternates: { canonical: "/about" },
 };
 
 const values = [

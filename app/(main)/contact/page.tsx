@@ -8,6 +8,7 @@ import ContactForm from "./ContactForm";
 export const metadata: Metadata = {
   title: "Contact Us",
   description: "Get in touch with ZenithWave Capital about courses, funded accounts or IT services.",
+  alternates: { canonical: "/contact" },
 };
 
 const directory = [
