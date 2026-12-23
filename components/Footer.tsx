@@ -62,7 +62,7 @@ export default function Footer({ subsite = false }: { subsite?: boolean }) {
           <div className="flex flex-wrap gap-x-14 gap-y-10">
             {columns.map((col) => (
               <div key={col.title} className="flex flex-col gap-3 text-[15px]">
-                <h2 className="label mb-1 text-brass">/ {col.title}</h2>
+                <p className="label mb-1 text-brass">/ {col.title}</p>
                 {col.links.map((l) =>
                   l.external || subsite ? (
                     <a

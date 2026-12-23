@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Privacy Policy", alternates: { canonical: "/legal/privacy-policy" } };
+// No page-specific description: these pages keep the site description they already inherited.
+export const metadata: Metadata = pageMetadata({ title: "Privacy Policy", url: "/legal/privacy-policy" });
 
 export default function PrivacyPolicyPage() {
   return (

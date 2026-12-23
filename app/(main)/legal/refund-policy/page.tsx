@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Refund Policy", alternates: { canonical: "/legal/refund-policy" } };
+// No page-specific description: these pages keep the site description they already inherited.
+export const metadata: Metadata = pageMetadata({ title: "Refund Policy", url: "/legal/refund-policy" });
 
 // NOTE: The original page contained the placeholders "[Company Email]" and "[X] days".
 // They have been filled with the support email and 14 days (matching clause 2) — please confirm.

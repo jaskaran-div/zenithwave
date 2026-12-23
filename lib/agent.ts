@@ -23,10 +23,18 @@ export const WEBSITE_ID = `${site.url}/#website`;
 
 /** Profiles that confirm this is the same entity (schema.org sameAs). */
 export const sameAs = [
-  `https://find-and-update.company-information.service.gov.uk/company/${site.companyNumber}`,
+  // The Trustpilot link the footer uses.
   site.links.trustpilot,
+  // Google Maps listing: same place as the map embedded on /contact (site.mapEmbed, place id 0xa6d5b54c0944500a).
   "https://maps.google.com/?cid=12021714118513020938",
+  // TODO: add the Companies House profile URL once confirmed, e.g.
+  //   `https://find-and-update.company-information.service.gov.uk/company/${site.companyNumber}`
+  // TODO: add the company LinkedIn page URL (not yet linked anywhere on the site).
 ];
+
+// Founder and employees, with the titles the About page shows.
+const founder = team.find((m) => m.name === "Major Singh");
+const person = (m: (typeof team)[number]) => ({ "@type": "Person", name: m.name, jobTitle: m.role });
 
 export function organizationJsonLd() {
   return {
@@ -42,7 +50,8 @@ export function organizationJsonLd() {
     foundingDate: "2025-02-14",
     identifier: { "@type": "PropertyValue", propertyID: "UK Companies House number", value: site.companyNumber },
     email: site.emails.support,
-    telephone: site.phones.general.label.replace(/\s/g, ""),
+    telephone: site.phones.general.label,
+    // As the Contact page's "Registered office" block shows it.
     address: {
       "@type": "PostalAddress",
       streetAddress: "Office 3A:1, Rathbone House, Dexter House, 24–28 Tanfield Road",
@@ -52,27 +61,22 @@ export function organizationJsonLd() {
       addressCountry: "GB",
     },
     geo: { "@type": "GeoCoordinates", latitude: 51.3673694, longitude: -0.1068544 },
-    areaServed: "Worldwide",
+    // Only the contact details the Contact page and footer show.
     contactPoint: [
       {
         "@type": "ContactPoint",
         contactType: "customer support",
         email: site.emails.support,
-        telephone: site.phones.general.label.replace(/\s/g, ""),
+        telephone: site.phones.general.label,
         url: abs("/contact"),
-        availableLanguage: ["English"],
-      },
-      {
-        "@type": "ContactPoint",
-        contactType: "sales",
-        telephone: site.phones.business.label.replace(/\s/g, ""),
         availableLanguage: ["English"],
       },
       { "@type": "ContactPoint", contactType: "compliance", email: site.emails.compliance },
     ],
     sameAs,
     knowsAbout: ["Trading education", "Financial markets", "Funded trading accounts", "Software engineering", "Data engineering", "AI automation"],
-    employee: team.map((m) => ({ "@type": "Person", name: m.name, jobTitle: m.role })),
+    ...(founder ? { founder: person(founder) } : {}),
+    employee: team.filter((m) => m !== founder).map(person),
   };
 }
 
@@ -116,13 +120,28 @@ export function courseJsonLd(p: Programme) {
     name: p.title,
     description: p.summary,
     provider: { "@id": ORG_ID },
+    inLanguage: "en-GB",
     audience: { "@type": "Audience", audienceType: p.audience },
-    timeRequired: p.duration,
     ...(p.certification ? { educationalCredentialAwarded: p.certification } : {}),
     ...(p.outcomes.length ? { teaches: p.outcomes } : {}),
-    hasCourseInstance: { "@type": "CourseInstance", courseMode: p.format, ...(p.starts ? { courseSchedule: { "@type": "Schedule", description: p.starts } } : {}) },
+    // No offers/price: course fees are not shown on the site.
+    ...(stated(p.format) || stated(p.duration)
+      ? {
+          hasCourseInstance: {
+            "@type": "CourseInstance",
+            ...(stated(p.format) ? { courseMode: p.format } : {}),
+            // The page's duration text, as shown. schema.org `duration` must be ISO 8601,
+            // which free text like "12 weeks of mentoring" is not; courseWorkload takes text.
+            ...(stated(p.duration) ? { courseWorkload: p.duration } : {}),
+            ...(p.starts ? { courseSchedule: { "@type": "Schedule", description: p.starts } } : {}),
+          },
+        }
+      : {}),
   };
 }
+
+/** False for placeholders such as "To be announced" (coming-soon programmes). */
+const stated = (v: string | undefined) => !!v && !/^to be announced$/i.test(v.trim());
 
 export function courseListJsonLd(list: Programme[]) {
   return {
@@ -387,6 +406,15 @@ ${site.legalName} is a UK company (no. ${site.companyNumber}) based in ${site.ad
 
 Every page listed here also has a Markdown version: request it with \`Accept: text/markdown\`, or open the /md/… URL shown.
 
+## Key facts
+
+- Company name: ${site.name} (legal name ${site.legalName})
+- Company number: ${site.companyNumber} (England & Wales)
+- Incorporated: ${site.incorporated}
+- Registered office: Office 3A:1, Rathbone House, Dexter House, 24–28 Tanfield Road, Croydon CR0 1BT
+- Funding partner: Prop Account, LLC provides all funding assessments; ${site.legalName} is an affiliate of Prop Account, LLC
+- Courses: ${programmes.length} programmes, listed below and at ${abs("/courses")}
+
 ## Main pages
 
 - [Home](${abs("/")}): overview of education, funded accounts and IT services ([Markdown](${abs("/md")}))
@@ -396,7 +424,7 @@ Every page listed here also has a Markdown version: request it with \`Accept: te
 - [About](${abs("/about")}): company details and team ([Markdown](${abs("/md/about")}))
 - [Contact](${abs("/contact")}): enquiry form, email ${site.emails.support}, phone ${site.phones.general.label} ([Markdown](${abs("/md/contact")}))
 
-## Courses
+## Courses (${programmes.length})
 
 ${programmes.map((p) => `- [${p.title}](${courseUrl(p.slug)}): ${p.summary} ([Markdown](${abs(`/md/courses/${p.slug}`)}))`).join("\n")}
 

@@ -10,10 +10,9 @@ import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
 import { courseListJsonLd, faqJsonLd, servicesJsonLd, webPageJsonLd } from "@/lib/agent";
 import { homeFaqs, site, siteUrls } from "@/lib/site";
+import { defaultTitle, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/" },
-};
+export const metadata: Metadata = pageMetadata({ url: "/" });
 
 /** Subdomain sites open in a new tab. */
 const newTab = { target: "_blank", rel: "noopener noreferrer" } as const;
@@ -57,7 +56,7 @@ export default function Home() {
     <PageTransition>
       <JsonLd
         data={[
-          webPageJsonLd(site.url, `${site.name} | Learn the craft. Trade the capital.`, site.description),
+          webPageJsonLd(site.url, defaultTitle, site.description),
           faqJsonLd(homeFaqs),
           courseListJsonLd(catalogue),
           ...servicesJsonLd(),

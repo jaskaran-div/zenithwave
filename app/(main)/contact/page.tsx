@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import PageTransition from "@/components/PageTransition";
 import Reveal from "@/components/Reveal";
+import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 import ContactForm from "./ContactForm";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact Us",
   description: "Get in touch with ZenithWave Capital about courses, funded accounts or IT services.",
-  alternates: { canonical: "/contact" },
-};
+  url: "/contact",
+});
 
 const directory = [
   { k: "General & support", v: site.emails.support, href: `mailto:${site.emails.support}` },

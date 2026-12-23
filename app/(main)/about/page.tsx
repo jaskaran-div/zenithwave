@@ -4,14 +4,15 @@ import { PageHero } from "@/components/Hero";
 import PageTransition from "@/components/PageTransition";
 import Reveal from "@/components/Reveal";
 import { SectionHead } from "@/components/ui";
+import { pageMetadata } from "@/lib/seo";
 import { site, team } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About Us",
   description:
     "ZenithWave Capital makes professional-grade trading education and opportunity accessible. Meet the team behind the UK-registered firm in Croydon.",
-  alternates: { canonical: "/about" },
-};
+  url: "/about",
+});
 
 const values = [
   ["I.", "Clarity of purpose", "We align vision with disciplined execution — so traders operate with conviction."],

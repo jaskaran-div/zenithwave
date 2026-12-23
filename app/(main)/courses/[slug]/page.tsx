@@ -12,6 +12,7 @@ import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, courseJsonLd } from "@/lib/agent";
 import { programmeHref } from "@/lib/plans";
 import { categories, getProgramme, programmes } from "@/lib/programmes";
+import { pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return programmes.map((p) => ({ slug: p.slug }));
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: PageProps<"/courses/[slug]">)
   const { slug } = await params;
   const p = getProgramme(slug);
   if (!p) return { title: "Programme not found" };
-  return { title: p.title, description: p.summary, alternates: { canonical: `/courses/${p.slug}` } };
+  return pageMetadata({ title: p.title, description: p.summary, url: `/courses/${p.slug}` });
 }
 
 function Block({ kicker, title, children }: { kicker: string; title: string; children: React.ReactNode }) {

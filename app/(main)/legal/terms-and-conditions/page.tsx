@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Terms and Conditions", alternates: { canonical: "/legal/terms-and-conditions" } };
+// No page-specific description: these pages keep the site description they already inherited.
+export const metadata: Metadata = pageMetadata({ title: "Terms and Conditions", url: "/legal/terms-and-conditions" });
 
 export default function TermsPage() {
   return (

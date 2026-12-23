@@ -5,6 +5,7 @@ import JsonLd from "@/components/JsonLd";
 import WebMcp from "@/components/WebMcp";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/agent";
 import { site } from "@/lib/site";
+import { defaultTitle } from "@/lib/seo";
 
 const interTight = Inter_Tight({ variable: "--font-inter-tight", subsets: ["latin"] });
 const instrument = Instrument_Serif({
@@ -20,7 +21,7 @@ const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["lati
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | Learn the craft. Trade the capital.`,
+    default: defaultTitle,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -28,7 +29,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: site.name,
-    title: `${site.name} | Learn the craft. Trade the capital.`,
+    title: defaultTitle,
     description: site.description,
     url: site.url,
     locale: "en_GB",

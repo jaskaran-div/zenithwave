@@ -9,12 +9,13 @@ import { balancesFor, fromPrice, fundingModels, maxBalance, platformLabels, shor
 import JsonLd from "@/components/JsonLd";
 import { faqJsonLd, servicesJsonLd } from "@/lib/agent";
 import { fundedFaqs, siteUrls } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Funded Accounts",
   description: `Six funding models — One, Two and Three Step, crypto assessments and Instant Funding. Accounts from $5,000 to ${usd(maxBalance)}, challenges from ${usd(fromPrice)}, profit splits up to 90%.`,
-  alternates: { canonical: siteUrls.funded },
-};
+  url: siteUrls.funded,
+});
 
 const steps = [
   { title: "Choose your model", body: "One, two or three steps, crypto, or Instant Funding." },

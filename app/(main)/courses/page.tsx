@@ -10,13 +10,14 @@ import { getProgramme, programmes } from "@/lib/programmes";
 import { site } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
 import { courseListJsonLd } from "@/lib/agent";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Courses & Programmes",
   description:
     "CISI-aligned courses, OCN London quality-assured ISFT Series certificates, the ACFT, London immersion and trading residency, ISFT Awards and financial literacy programmes.",
-  alternates: { canonical: "/courses" },
-};
+  url: "/courses",
+});
 
 const formats = [
   ["Live", "Live sessions", "Weekly sessions with trainers and practitioners."],

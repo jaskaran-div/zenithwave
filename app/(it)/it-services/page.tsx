@@ -6,13 +6,14 @@ import { PageIntro, SectionHead } from "@/components/ui";
 import JsonLd from "@/components/JsonLd";
 import { servicesJsonLd } from "@/lib/agent";
 import { mainHref, siteUrls } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "IT Services",
   description:
     "Technology that delivers — data engineering & analytics, cloud & DevOps, web & mobile development, QA, UX and AI from ZenithWave Capital.",
-  alternates: { canonical: siteUrls.it },
-};
+  url: siteUrls.it,
+});
 
 const process = [
   ["Discover", "We understand your goals, users and constraints."],
