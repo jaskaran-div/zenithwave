@@ -122,7 +122,7 @@ export default function Header() {
         <div className="wrap flex h-[76px] items-center justify-between gap-6">
           <Link
             href="/"
-            aria-label="ZenithWave Capital home"
+            aria-label="ZENITHWAVE CAPITAL home"
             className="flex min-h-11 items-center"
             onClick={close}
           >

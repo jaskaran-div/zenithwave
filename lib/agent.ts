@@ -32,9 +32,13 @@ export const sameAs = [
   // TODO: add the company LinkedIn page URL (not yet linked anywhere on the site).
 ];
 
-// Founder and employees, with the titles the About page shows.
-const founder = team.find((m) => m.name === "Major Singh");
-const person = (m: (typeof team)[number]) => ({ "@type": "Person", name: m.name, jobTitle: m.role });
+// Employees, with the titles the About page shows. Kept as a fixed list: these
+// three and no others.
+const employees = [
+  { "@type": "Person", name: "Major Singh", jobTitle: "Managing Director" },
+  { "@type": "Person", name: "Neil Crammond", jobTitle: "Trading Strategy & Mentorship" },
+  { "@type": "Person", name: "Ratender Dhull", jobTitle: "Head of Operations" },
+];
 
 export function organizationJsonLd() {
   return {
@@ -75,8 +79,7 @@ export function organizationJsonLd() {
     ],
     sameAs,
     knowsAbout: ["Trading education", "Financial markets", "Funded trading accounts", "Software engineering", "Data engineering", "AI automation"],
-    ...(founder ? { founder: person(founder) } : {}),
-    employee: team.filter((m) => m !== founder).map(person),
+    employee: employees,
   };
 }
 

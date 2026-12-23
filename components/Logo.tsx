@@ -15,7 +15,7 @@ export default function Logo({ className = "" }: { className?: string }) {
         <path fill="url(#zw-mark)" d="M50 3 L85 44 Q91 54 98 64 Q75 56 50 58 Q25 56 2 50 Q8 47 15 44 Z" />
       </svg>
       <span className="flex flex-col leading-none">
-        <span className="brand-word text-[19px] sm:text-[21px]">ZENITHWAVE</span>
+        <span className="brand-word text-[19px] sm:text-[21px]">ZENITHWAVE</span>{" "}
         <span className="mt-[3px] text-[9.5px] font-semibold tracking-[0.42em] sm:text-[10.5px]">CAPITAL</span>
       </span>
     </span>
